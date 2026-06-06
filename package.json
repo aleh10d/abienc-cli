@@ -1,0 +1,15 @@
+{
+  "name": "abienc-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "abienc": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/",
+    "check": "node --experimental-strip-types --check src/cli.ts"
+  },
+  "author": "aleh10d",
+  "license": "MIT"
+}
