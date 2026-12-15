@@ -38,6 +38,11 @@ test("encodes a uint256 into one word", () => {
   assert.equal(encodeParams(["uint256"], ["100"]), word(100n));
 });
 
+test("sign extends a negative int256", () => {
+  assert.equal(encodeParams(["int256"], ["-1"]), "f".repeat(64));
+  assert.equal(encodeParams(["int256"], ["-2"]), "f".repeat(63) + "e");
+});
+
 test("left pads an address", () => {
   assert.equal(encodeParams(["address"], [`0x${HOLDER}`]), "0".repeat(24) + HOLDER);
 });
@@ -57,8 +62,9 @@ test("writes dynamic strings into the tail", () => {
   assert.equal(encoded.slice(128, 192), "6869".padEnd(64, "0"));
 });
 
-test("rejects mismatched argument counts", () => {
+test("rejects out of range and mismatched input", () => {
   assert.throws(() => encodeParams(["uint256"], []), /expected 1 arguments/);
+  assert.throws(() => encodeParams(["uint256"], ["-5"]), /uint256 out of range/);
   assert.throws(() => findFunction(ERC20, "transfer", 1), /expects 2 arguments/);
   assert.throws(() => parseAbi("{\"nope\":1}"), /abi must be a JSON array/);
 });
